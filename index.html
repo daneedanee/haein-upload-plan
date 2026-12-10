@@ -35,14 +35,18 @@ h1{font-size:24px;margin:0;color:var(--navy);text-wrap:balance}
 .day h2 .w{color:var(--muted);font-weight:500;font-size:13px}
 .day h2 .now{font-size:11px;background:var(--yellow);color:#00235D;padding:1px 6px;border-radius:4px}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-li label{display:grid;grid-template-columns:20px 64px 1fr auto;gap:8px;align-items:start;font-size:14px;cursor:pointer;padding:3px 0}
-li input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--navy)}
+li{display:grid;grid-template-columns:auto 52px 1fr auto;gap:8px;align-items:start;font-size:14px;padding:3px 0}
+.cks{display:flex;gap:4px}
+.ck{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px 1px 4px;cursor:pointer;white-space:nowrap;user-select:none}
+.ck:has(input:checked){color:var(--navy);border-color:var(--navy)}
+.ck.p:has(input:checked){background:var(--navy);color:var(--surface)}
+li input{margin:0;width:15px;height:15px;accent-color:var(--navy)}
 li .ch{font-weight:700;font-size:13px;padding-top:1px}
 li .t{min-width:0}
-li input:checked ~ .t{text-decoration:line-through;color:var(--muted)}
+li.pub .t{text-decoration:line-through;color:var(--muted)}
 li input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .foot{font-size:13px;color:var(--muted);display:grid;gap:4px}
-@media (max-width:480px){li label{grid-template-columns:20px 1fr auto}li .ch{grid-column:2}li .t{grid-column:2/4}}
+@media (max-width:480px){li{grid-template-columns:auto 1fr auto}li .tag{grid-row:1;grid-column:3;justify-self:end}li .t{grid-row:2;grid-column:1/4}}
 .week{display:grid;gap:8px;margin-top:10px}
 .wk{padding:4px 2px 2px}
 .wk .wn{font-size:12px;color:var(--muted);letter-spacing:.04em}
@@ -62,6 +66,7 @@ li input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
   <div class="who">
     <span><span class="tag mk">마켓티브</span> 블로그와 유튜브 롱폼은 마켓티브가 올립니다</span>
     <span><span class="tag me">세무사님</span> 나머지는 마켓티브가 전달한 콘텐츠를 세무사님이 직접 올리십니다</span>
+    <span>체크는 두 칸입니다. <b>납품</b> 마켓티브가 콘텐츠를 전달했으면 · <b>발행</b> 채널에 올라갔으면</span>
   </div>
   <div class="days" id="days"></div>
   <div class="foot">
@@ -138,13 +143,17 @@ const ORDER = {'블로그':0,'유튜브':1,'인스타':2,'스레드':3};
 const DOW = ['일','월','화','수','목','금','토'];
 const FIRST_DOW = 2; // 2026-12-01 화요일
 const now = new Date(); const today = (now.getFullYear()===2026 && now.getMonth()===11) ? now.getDate() : 0;
-let saved = {}; try { saved = JSON.parse(localStorage.getItem('sc-dec-todo2') || '{}'); } catch(e) {}
+// 한 줄에 두 칸(2026-12-10 다니님 「내가 납품 완료한거랑 / 세무사님이 발행완료한거랑 구분해서」): saved[id] = {d: 납품, p: 발행}
+let saved = {}; try { saved = JSON.parse(localStorage.getItem('sc-dec-todo3') || 'null') || {}; } catch(e) {}
+// 한 칸이던 때(sc-dec-todo2)의 체크는 끝난 일이라 두 칸 모두 체크로 옮긴다
+if (!localStorage.getItem('sc-dec-todo3')) { try { const old = JSON.parse(localStorage.getItem('sc-dec-todo2') || '{}'); for (const k in old) if (old[k]) saved[k] = {d:true, p:true}; } catch(e) {} }
 const esc = s => s.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const dayHTML = d => {
   const items = L.filter(x=>x[0]===d).sort((a,b)=>ORDER[a[1]]-ORDER[b[1]]);
   return `<section class="day${d===today?' today':''}"><h2>12월 ${d}일 <span class="w">${DOW[(FIRST_DOW+d-1)%7]}요일</span>${d===today?'<span class="now">오늘</span>':''}</h2><ul>${
     items.map((x,i)=>{const id=`c${d}-${i}`; const mk=x[1]==='블로그'||x[1]==='유튜브';
-      return `<li><label for="${id}"><input type="checkbox" id="${id}" ${saved[id]?'checked':''}><span class="ch">${x[1]}</span><span class="t">${esc(x[2])}</span><span class="tag ${mk?'mk':'me'}">${mk?'마켓티브':'세무사님'}</span></label></li>`}).join('')
+      const v = saved[id] || {};
+      return `<li class="${v.p?'pub':''}"><span class="cks"><label class="ck d"><input type="checkbox" data-id="${id}" data-k="d" ${v.d?'checked':''}>납품</label><label class="ck p"><input type="checkbox" data-id="${id}" data-k="p" ${v.p?'checked':''}>발행</label></span><span class="ch">${x[1]}</span><span class="t">${esc(x[2])}</span><span class="tag ${mk?'mk':'me'}">${mk?'마켓티브':'세무사님'}</span></li>`}).join('')
   }</ul></section>`;
 };
 document.getElementById('days').innerHTML = WEEKS.map((w,k) => {
@@ -153,8 +162,10 @@ document.getElementById('days').innerHTML = WEEKS.map((w,k) => {
 }).join('');
 document.getElementById('days').addEventListener('change', e => {
   if (e.target.type !== 'checkbox') return;
-  saved[e.target.id] = e.target.checked;
-  try { localStorage.setItem('sc-dec-todo2', JSON.stringify(saved)); } catch(err) {}
+  const {id, k} = e.target.dataset;
+  saved[id] = {...(saved[id] || {}), [k]: e.target.checked};
+  e.target.closest('li').classList.toggle('pub', !!saved[id].p);
+  try { localStorage.setItem('sc-dec-todo3', JSON.stringify(saved)); } catch(err) {}
 });
 </script>
 
