@@ -60,18 +60,18 @@ li input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
     <p class="sub">블로그 주 2편 · 유튜브 롱폼 주 1편 · 인스타그램 하루 1개 · 스레드 하루 1개<br>릴스는 당분간 편집해 둔 택썰 미드폼에서 잘라 씁니다. 한 주에 메시지 하나. 블로그와 유튜브가 중심이고, 인스타그램과 스레드는 그 앞뒤로 예고하고 풀어 주고 정리합니다.</p>
   </header>
   <div class="who">
-    <span><span class="tag mk">마켓티브</span> 블로그는 마켓티브가 올립니다</span>
+    <span><span class="tag mk">마켓티브</span> 블로그와 유튜브 롱폼은 마켓티브가 올립니다</span>
     <span><span class="tag me">세무사님</span> 나머지는 마켓티브가 전달한 콘텐츠를 세무사님이 직접 올리십니다</span>
   </div>
   <div class="days" id="days"></div>
   <div class="foot">
     <div>1월 6일(수) 유튜브 택썰 4편 "재산 미리 줄까요 기다릴까요"가 4주 차 가족 이야기를 이어받고, 만들어 둔 영상 4편이 끝납니다. 1월 13일 영상부터는 새 촬영분이 필요합니다.</div>
-    <div>유튜브에 올릴 때는 "변경되거나 합성된 콘텐츠"를 "예"로 표시해 주세요.</div>
+    <div>유튜브는 올릴 때 "변경되거나 합성된 콘텐츠"를 "예"로 표시합니다.</div>
   </div>
 </div>
 
 <script>
-// 주마다 메시지 하나. 블로그만 마켓티브가 올림
+// 주마다 메시지 하나. 블로그·유튜브는 마켓티브가 올림
 const WEEKS = [
  {from:11,to:13,msg:'세무기장 맡겼다면, 먼저 알려 주세요',flow:'12/9 블로그(세무기장 5가지)를 인스타·스레드로 이어 받아 "세무사를 어려워하지 마세요"로 맺는 주'},
  {from:14,to:20,msg:'부가세는 손님이 맡긴 돈입니다',flow:'예고(월) → 블로그 확정신고(화) → 유튜브 2편(수) → 통장 나누기(목) → 블로그 사업자등록, 과세유형 고르기(금) → 정리(주말)'},
@@ -143,7 +143,7 @@ const esc = s => s.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','
 const dayHTML = d => {
   const items = L.filter(x=>x[0]===d).sort((a,b)=>ORDER[a[1]]-ORDER[b[1]]);
   return `<section class="day${d===today?' today':''}"><h2>12월 ${d}일 <span class="w">${DOW[(FIRST_DOW+d-1)%7]}요일</span>${d===today?'<span class="now">오늘</span>':''}</h2><ul>${
-    items.map((x,i)=>{const id=`c${d}-${i}`; const mk=x[1]==='블로그';
+    items.map((x,i)=>{const id=`c${d}-${i}`; const mk=x[1]==='블로그'||x[1]==='유튜브';
       return `<li><label for="${id}"><input type="checkbox" id="${id}" ${saved[id]?'checked':''}><span class="ch">${x[1]}</span><span class="t">${esc(x[2])}</span><span class="tag ${mk?'mk':'me'}">${mk?'마켓티브':'세무사님'}</span></label></li>`}).join('')
   }</ul></section>`;
 };
