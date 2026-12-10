@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}</style>
+<title>신철 세무사님 12월 업로드 할 일</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 한 줄 머리말 → 날짜별 체크 목록(한 칸 폭) */
+:root{
+  --bg:#F6F7FA; --surface:#FFFFFF; --ink:#141A2B; --muted:#646D80; --line:#DFE3EA;
+  --navy:#00235D; --yellow:#FFC81E; --mk:#00235D; --me:#8A5A00;
+  --f:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1320; --surface:#161C2C; --ink:#E8ECF4; --muted:#9AA3B8; --line:#2A3247;
+  --navy:#8FB0F0; --yellow:#FFCF3D; --mk:#8FB0F0; --me:#FFD66B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1320; --surface:#161C2C; --ink:#E8ECF4; --muted:#9AA3B8; --line:#2A3247;
+  --navy:#8FB0F0; --yellow:#FFCF3D; --mk:#8FB0F0; --me:#FFD66B; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.5;word-break:keep-all}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:18px}
+h1{font-size:24px;margin:0;color:var(--navy);text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+.who{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.tag.mk{color:var(--mk)} .tag.me{color:var(--me)}
+.days{display:grid;gap:10px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.day.today{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow)}
+.day h2{font-size:15px;margin:0 0 6px;display:flex;gap:8px;align-items:baseline}
+.day h2 .w{color:var(--muted);font-weight:500;font-size:13px}
+.day h2 .now{font-size:11px;background:var(--yellow);color:#00235D;padding:1px 6px;border-radius:4px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+li label{display:grid;grid-template-columns:20px 64px 1fr auto;gap:8px;align-items:start;font-size:14px;cursor:pointer;padding:3px 0}
+li input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--navy)}
+li .ch{font-weight:700;font-size:13px;padding-top:1px}
+li .t{min-width:0}
+li input:checked ~ .t{text-decoration:line-through;color:var(--muted)}
+li input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.foot{font-size:13px;color:var(--muted);display:grid;gap:4px}
+@media (max-width:480px){li label{grid-template-columns:20px 1fr auto}li .ch{grid-column:2}li .t{grid-column:2/4}}
+.week{display:grid;gap:8px;margin-top:10px}
+.wk{padding:4px 2px 2px}
+.wk .wn{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.wk h3{font-size:19px;margin:2px 0 2px;color:var(--navy);text-wrap:balance}
+.wk h3::before{content:"";display:inline-block;width:10px;height:10px;background:var(--yellow);border-radius:2px;margin-right:8px;vertical-align:2px}
+.wk p{margin:0;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <h1>신철 세무사님 12월 업로드 할 일</h1>
+    <p class="sub">블로그 주 2편 · 유튜브 롱폼 주 1편 · 인스타그램 하루 1개 · 스레드 하루 1개<br>한 주에 메시지 하나. 블로그와 유튜브가 중심이고, 인스타그램과 스레드는 그 앞뒤로 예고하고 풀어 주고 정리합니다.</p>
+  </header>
+  <div class="who">
+    <span><span class="tag mk">마켓티브</span> 블로그는 마켓티브가 올립니다</span>
+    <span><span class="tag me">세무사님</span> 나머지는 마켓티브가 전달한 콘텐츠를 세무사님이 직접 올리십니다</span>
+  </div>
+  <div class="days" id="days"></div>
+  <div class="foot">
+    <div>1월 6일(수) 유튜브 택썰 4편 "재산 미리 줄까요 기다릴까요"가 4주 차 가족 이야기를 이어받고, 만들어 둔 영상 4편이 끝납니다. 1월 13일 영상부터는 새 촬영분이 필요합니다.</div>
+    <div>유튜브에 올릴 때는 "변경되거나 합성된 콘텐츠"를 "예"로 표시해 주세요.</div>
+  </div>
+</div>
+
+<script>
+// 주마다 메시지 하나. 블로그만 마켓티브가 올림
+const WEEKS = [
+ {from:11,to:13,msg:'세무기장 맡겼다면, 먼저 알려 주세요',flow:'12/9 블로그(세무기장 5가지)를 인스타·스레드로 이어 받아 "세무사를 어려워하지 마세요"로 맺는 주'},
+ {from:14,to:20,msg:'부가세는 손님이 맡긴 돈입니다',flow:'예고(월) → 블로그 확정신고(화) → 유튜브 2편(수) → 통장 나누기(목) → 블로그 사업자등록, 과세유형 고르기(금) → 정리(주말)'},
+ {from:21,to:27,msg:'신고서, 받아 보셨나요?',flow:'예고(월) → 블로그 기장료 기준(화) → 유튜브 3편(수) → 블로그 "이거 괜찮아요?" 상담 이야기(목) → 신고서 볼 세 가지(주말)'},
+ {from:28,to:31,msg:'가족 사이 오가는 돈, 증여일까요?',flow:'연말 가족 모임 질문(월) → 블로그 생활비·용돈(화) → 유튜브 1편(수) → 블로그 축의금(목) → 1월 6일 유튜브 4편 "재산 미리 줄까요"로 이어짐'}
+];
+const L = [
+ [11,'인스타','인스타툰 "기장 맡기면 끝일까요?" (12/9 블로그 바탕)'],
+ [11,'스레드','블로그 잇는 글: 일 벌이기 전에 알려 주실 5가지'],
+ [12,'인스타','캐러셀 "기장 맡겼다면 먼저 알려 주실 5가지"'],
+ [12,'스레드','저장 글: 세무사에게 미리 말할 5가지 한 줄씩'],
+ [13,'인스타','인스타툰 "이런 것까지 물어봐도 되나요?"'],
+ [13,'스레드','공감 썰: 새벽 2시에 걸려 온 전화 (세무사를 어려워하지 마세요)'],
+
+ [14,'인스타','릴스 예고: "담배 한 갑에 세금이 얼마?"'],
+ [14,'스레드','공감 썰: 통장에 들어온 돈이 다 내 돈인 줄 알았던 사장님'],
+ [15,'블로그','부가가치세 확정신고, 처음 하는 개인사업자 (1월 25일까지)'],
+ [15,'인스타','인스타툰: 손님이 낸 부가세, 왜 사장님이 낼까'],
+ [15,'스레드','블로그 잇는 글: 1월 부가가치세 확정신고'],
+ [16,'유튜브','택썰 2편 "손님이 낸 부가세 왜 사장님이 낼까요"'],
+ [16,'인스타','릴스: 택썰 2편 "간접세가 뭔데요"'],
+ [16,'스레드','유튜브 잇는 글: 택썰 2편'],
+ [17,'인스타','캐러셀: 통장에 11만 원이 들어왔다면, 1만 원은 따로'],
+ [17,'스레드','저장 글: 부가세 통장 나누는 법'],
+ [18,'블로그','개인사업자등록 전에 세무사와 먼저 볼 세 가지 (간이·일반과세 고르기)'],
+ [18,'인스타','릴스: 택썰 2편 "신고 기한과 통장 나누기"'],
+ [18,'스레드','블로그 잇는 글: 사업자등록 전에 정할 것'],
+ [19,'인스타','캐러셀: 사업자등록 전에 정할 세 가지'],
+ [19,'스레드','공감 썰: 사업자등록 끝내고 찾아오신 사장님'],
+ [20,'인스타','인스타툰: 간이과세냐 일반과세냐, 등록 전에'],
+ [20,'스레드','저장 글: 이번 주 부가세 이야기 한 번에 정리'],
+
+ [21,'인스타','릴스 예고: 택썰 3편 "매출 2억, 비용 1억 5천"'],
+ [21,'스레드','공감 썰: 신고서를 한 번도 안 받아 본 사장님'],
+ [22,'블로그','기장료, 사업장마다 왜 다를까요 (맡길 때 보는 기준)'],
+ [22,'인스타','캐러셀: 기장료가 정해지는 다섯 가지'],
+ [22,'스레드','블로그 잇는 글: 기장료'],
+ [23,'유튜브','택썰 3편 "비용 1억 5천이 기타 한 줄로"'],
+ [23,'인스타','릴스: 택썰 3편 "없는 비용이 생기는 이유"'],
+ [23,'스레드','유튜브 잇는 글: 택썰 3편'],
+ [24,'블로그','"세무사님, 이거 괜찮아요?" 신고서를 같이 보는 날 (25일 휴일이라 하루 당김)'],
+ [24,'인스타','릴스: 택썰 3편 "내 신고서에서 볼 세 가지"'],
+ [24,'스레드','블로그 잇는 글: 신고서 같이 보기'],
+ [25,'인스타','인스타툰: 비용 1억 5천이 기타 한 줄로'],
+ [25,'스레드','공감 썰: "이거 괜찮아요?"라고 물어 주셔서 고마웠던 일'],
+ [26,'인스타','캐러셀: 신고서 받으면 볼 세 가지'],
+ [26,'스레드','저장 글: 신고서에서 볼 세 가지'],
+ [27,'인스타','릴스: 택썰 3편 "성실하게 낸 사람은요"'],
+ [27,'스레드','공감 썰: 연말 가족 모임에서 꼭 받는 세금 질문 (다음 주 예고)'],
+
+ [28,'인스타','릴스 예고: 택썰 1편 "월급은 저축, 생활비는 엄마 카드?"'],
+ [28,'스레드','공감 썰: 부모님 카드로 생활하는 사회초년생 이야기'],
+ [29,'블로그','부모님이 주시는 생활비·용돈, 증여일까요'],
+ [29,'인스타','인스타툰: 월급은 저축, 생활비는 부모님 카드'],
+ [29,'스레드','블로그 잇는 글: 생활비·용돈'],
+ [30,'유튜브','택썰 1편 "부모님 카드로 생활하고 월급은 저축, 증여일까요"'],
+ [30,'인스타','릴스: 택썰 1편 "보험료는 누가 냈나"'],
+ [30,'스레드','유튜브 잇는 글: 택썰 1편'],
+ [31,'블로그','결혼 축의금은 누구 돈일까요'],
+ [31,'인스타','캐러셀: 축의금은 누구 돈?'],
+ [31,'스레드','블로그 잇는 글: 축의금']
+];
+const ORDER = {'블로그':0,'유튜브':1,'인스타':2,'스레드':3};
+const DOW = ['일','월','화','수','목','금','토'];
+const FIRST_DOW = 2; // 2026-12-01 화요일
+const now = new Date(); const today = (now.getFullYear()===2026 && now.getMonth()===11) ? now.getDate() : 0;
+let saved = {}; try { saved = JSON.parse(localStorage.getItem('sc-dec-todo2') || '{}'); } catch(e) {}
+const esc = s => s.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const dayHTML = d => {
+  const items = L.filter(x=>x[0]===d).sort((a,b)=>ORDER[a[1]]-ORDER[b[1]]);
+  return `<section class="day${d===today?' today':''}"><h2>12월 ${d}일 <span class="w">${DOW[(FIRST_DOW+d-1)%7]}요일</span>${d===today?'<span class="now">오늘</span>':''}</h2><ul>${
+    items.map((x,i)=>{const id=`c${d}-${i}`; const mk=x[1]==='블로그';
+      return `<li><label for="${id}"><input type="checkbox" id="${id}" ${saved[id]?'checked':''}><span class="ch">${x[1]}</span><span class="t">${esc(x[2])}</span><span class="tag ${mk?'mk':'me'}">${mk?'마켓티브':'세무사님'}</span></label></li>`}).join('')
+  }</ul></section>`;
+};
+document.getElementById('days').innerHTML = WEEKS.map((w,k) => {
+  let ds=''; for(let d=w.from; d<=w.to; d++) ds += dayHTML(d);
+  return `<div class="week"><div class="wk"><span class="wn">${k+1}주 · 12/${w.from}~12/${w.to}</span><h3>${esc(w.msg)}</h3><p>${esc(w.flow)}</p></div>${ds}</div>`;
+}).join('');
+document.getElementById('days').addEventListener('change', e => {
+  if (e.target.type !== 'checkbox') return;
+  saved[e.target.id] = e.target.checked;
+  try { localStorage.setItem('sc-dec-todo2', JSON.stringify(saved)); } catch(err) {}
+});
+</script>
+
+</body>
+</html>
